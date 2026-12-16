@@ -1,4 +1,4 @@
-/* Rhino Nights — v1.0.0 */
+/* Rhino Nights — v1.0.1 */
 (function () {
   'use strict';
 
@@ -14,7 +14,7 @@
     { id: 'capsules', name: 'Performance Capsules', desc: 'Potent herbal capsules for erection and longer timing.', price: 1799, mrp: 2199, size: '60 capsules', img: 'assets/img/product-capsules.svg', tag: 'Most convenient' },
     { id: 'oil',      name: 'Performance Oil',      desc: 'A fast-absorbing oil to enhance performance and confidence.', price: 1499, mrp: 1899, size: '30 ml',       img: 'assets/img/product-oil.svg',      tag: 'Fast acting' }
   ];
-  var V = '?v=1.0.0';
+  var V = '?v=1.0.1';
   var ICON = 'assets/icons/sprite.svg#';
   /* ====================== */
 
