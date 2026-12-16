@@ -1,0 +1,9 @@
+# Rhino Nights — Landing Page
+
+Static, single-product landing page (powder, capsules, oil) with cart + WhatsApp ordering and call assistant.
+
+## Edit
+- Phone / WhatsApp number, prices: top of `assets/js/main.js` (`CONFIG`, `PRODUCTS`). Also search `+919876543210` in HTML for tel links.
+- Replace placeholder images in `assets/img/` (keep file names, or update paths). Hero: `hero-bg.svg`.
+- Bump the `?v=1.0.0` cache tag on CSS, JS and logo links in every HTML page after each change.
+- Replace sample reviews, ingredient list and policy text with real content.
