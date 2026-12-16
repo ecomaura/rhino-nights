@@ -1,4 +1,4 @@
-/* Rhino Nights — ambient motion & interaction layer · v1.1.2
+/* Rhino Nights — ambient motion & interaction layer · v1.1.3
    Loads after style.css. Individual transform properties (translate / rotate / scale)
    are used for idle loops so they stack with the existing hover transforms. */
 
@@ -93,9 +93,9 @@
 .h2::after{width:64px;background:linear-gradient(90deg,var(--crimson),var(--rose),var(--crimson)) 0 0/200% 100% repeat-x;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent);animation:fx-slide 3.4s linear infinite}
 .center .h2::after{background:linear-gradient(90deg,var(--crimson),var(--rose),var(--crimson)) 0 0/200% 100% repeat-x;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
 
-/* ---------- heartbeat on action buttons (slow, never pauses, ~2.4s) ---------- */
-.btn-primary,.btn-wa{animation:fx-beat 2.4s ease-in-out infinite}
-@keyframes fx-beat{0%,100%{scale:1}25%{scale:1.05}50%{scale:1}75%{scale:1.035}}
+/* ---------- heartbeat on action buttons (smooth endless pulse, no rest or pattern, 1.8s loop) ---------- */
+.btn-primary,.btn-wa{animation:fx-beat 1.8s ease-in-out infinite}
+@keyframes fx-beat{0%,100%{scale:1}50%{scale:1.06}}
 
 /* ---------- reduced motion: everything above stands still ---------- */
 @media (prefers-reduced-motion:reduce){
