@@ -1,4 +1,4 @@
-/* Rhino Nights — ambient motion & interaction layer · v1.1.0
+/* Rhino Nights — ambient motion & interaction layer · v1.1.1
    Loads after style.css. Individual transform properties (translate / rotate / scale)
    are used for idle loops so they stack with the existing hover transforms. */
 
@@ -93,12 +93,17 @@
 .h2::after{width:64px;background:linear-gradient(90deg,var(--crimson),var(--rose),var(--crimson)) 0 0/200% 100% repeat-x;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent);animation:fx-slide 3.4s linear infinite}
 .center .h2::after{background:linear-gradient(90deg,var(--crimson),var(--rose),var(--crimson)) 0 0/200% 100% repeat-x;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
 
+/* ---------- heartbeat on action buttons (slow double-beat, ~2.8s) ---------- */
+.btn-primary,.btn-wa{animation:fx-beat 2.8s ease-in-out infinite}
+.btn-primary:hover,.btn-wa:hover,.btn-primary:active,.btn-wa:active{animation:none}
+@keyframes fx-beat{0%,100%{scale:1}14%{scale:1.05}28%{scale:1}42%{scale:1.035}60%{scale:1}}
+
 /* ---------- reduced motion: everything above stands still ---------- */
 @media (prefers-reduced-motion:reduce){
   .announce__track,.hero h1[data-in],.hero__tag span+span::before,
   .hero .btn-primary::after,.card .btn-primary::after,
   .strip .i,.assure .i,.step .i,.herb .i,.step::before,.card__img img,.media img,
-  .float-note,.fab .i,.stars .i,.h2::after,.ripple{animation:none!important}
+  .float-note,.fab .i,.stars .i,.h2::after,.ripple,.btn-primary,.btn-wa{animation:none!important}
   .hero__embers,.hero__spot,.spark{display:none!important}
   .hero__bg,.hero__glow{translate:none!important}
   .progress{transition:none}
