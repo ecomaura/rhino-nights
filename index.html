@@ -14,9 +14,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css?v=1.0.2">
+<link rel="stylesheet" href="assets/css/fx.css?v=1.1.0">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <div class="announce"><p><svg class="i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-truck"/></svg><span>Discreet packaging · Free shipping over ₹1,999 · Cash on delivery available</span></p></div>
 
@@ -50,6 +52,8 @@
 <section class="hero" id="top">
   <div class="hero__bg"><img src="assets/img/hero-bg.svg?v=1.0.2" alt="" width="1920" height="1080" fetchpriority="high"></div>
   <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__spot" aria-hidden="true"></div>
+  <canvas class="hero__embers" id="embers" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero__in">
       <span class="eyebrow" data-in style="--d:0">Men's performance formula</span>
@@ -242,5 +246,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/js/main.js?v=1.0.2" defer></script>
+<script src="assets/js/fx.js?v=1.1.0" defer></script>
 </body>
 </html>

@@ -1,0 +1,105 @@
+/* Rhino Nights — ambient motion & interaction layer · v1.1.0
+   Loads after style.css. Individual transform properties (translate / rotate / scale)
+   are used for idle loops so they stack with the existing hover transforms. */
+
+/* ---------- scroll progress ---------- */
+.progress{position:fixed;z-index:140;top:0;left:0;right:0;height:3px;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--wine),var(--crimson-hi),var(--rose));box-shadow:0 0 12px rgba(209,31,56,.6);pointer-events:none}
+
+/* ---------- announcement marquee ---------- */
+.announce__track{display:flex;width:max-content;animation:fx-marq var(--dur,30s) linear infinite}
+.announce:hover .announce__track{animation-play-state:paused}
+.announce__track p{flex:none;white-space:nowrap;padding-inline:1.75rem}
+@keyframes fx-marq{to{transform:translateX(-50%)}}
+
+/* ---------- hero ---------- */
+.hero__bg{translate:calc(var(--px,0) * 14px) calc(var(--py,0) * 10px);transition:translate .9s var(--ease)}
+.hero__glow{translate:calc(var(--px,0) * -36px) calc(var(--py,0) * -24px);transition:translate .9s var(--ease)}
+.hero__spot{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s;mix-blend-mode:screen;background:radial-gradient(420px circle at var(--mx,70%) var(--my,30%),rgba(214,165,143,.14),rgba(209,31,56,.07) 40%,transparent 70%)}
+.hero.live .hero__spot{opacity:1}
+.hero__embers{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+/* light sweep across the title every few seconds */
+.hero h1[data-in]{
+  background:
+    linear-gradient(105deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%) 130% 0/200% 100% no-repeat,
+    linear-gradient(180deg,#fff3e4 10%,var(--champagne) 45%,#b98c78);
+  -webkit-background-clip:text;background-clip:text;
+  animation:rise 1s var(--ease) forwards,fx-sheen 7s ease-in-out infinite;
+  animation-delay:calc(var(--d,0) * 110ms + 250ms),1.8s;
+}
+@keyframes fx-sheen{0%,55%{background-position:130% 0,0 0}100%{background-position:-30% 0,0 0}}
+
+.hero__tag span+span::before{animation:fx-dot 2.4s ease-in-out infinite}
+.hero__tag span:nth-child(3)::before{animation-delay:.8s}
+@keyframes fx-dot{50%{scale:1.8;box-shadow:0 0 10px var(--crimson-hi)}}
+
+/* ---------- buttons ---------- */
+.hero .btn-primary::after,.card .btn-primary::after{animation:fx-idle 6s ease-in-out infinite}
+.btn-primary:hover::after{animation:none}
+@keyframes fx-idle{0%,72%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+
+.btn.mag{transform:translate(var(--bx,0px),var(--by,0px))}
+.btn.mag:hover{transform:translate(var(--bx,0px),calc(var(--by,0px) - 2px))}
+.btn.mag:active{transform:scale(.97)}
+
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.35);transform:scale(0);animation:fx-rip .7s ease-out forwards}
+@keyframes fx-rip{to{transform:scale(1);opacity:0}}
+
+.spark{position:fixed;z-index:150;left:0;top:0;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none;background:var(--rose);box-shadow:0 0 10px var(--crimson-hi)}
+
+/* ---------- cursor glow on panels ---------- */
+.fx-glow{position:relative}
+.fx-glow::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,50%),rgba(214,165,143,.16),transparent 65%)}
+.fx-glow:hover::after{opacity:1}
+
+/* product cards tilt toward the cursor */
+.card.tilt{transform:perspective(900px) translateY(var(--ty,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s var(--ease),border-color .4s,box-shadow .6s var(--ease)}
+.card.tilt:hover{--ty:-6px}
+
+/* ---------- idle loops ---------- */
+@keyframes fx-bob{50%{translate:0 -5px}}
+@keyframes fx-sway{0%,100%{rotate:-6deg}50%{rotate:6deg}}
+@keyframes fx-drift{to{translate:-14px 10px}}
+@keyframes fx-breathe{50%{scale:1.05}}
+@keyframes fx-float{50%{translate:0 -7px}}
+@keyframes fx-twinkle{0%,86%,100%{scale:1;filter:none}93%{scale:1.4;filter:drop-shadow(0 0 4px var(--rose))}}
+@keyframes fx-ring{0%,84%,100%{rotate:0deg}87%{rotate:-14deg}90%{rotate:14deg}93%{rotate:-9deg}96%{rotate:6deg}}
+@keyframes fx-slide{to{background-position:200% 0}}
+
+.strip .i,.assure .i,.step .i{animation:fx-bob 4.6s ease-in-out infinite}
+.strip li:nth-child(2) .i,.assure li:nth-child(2) .i,.step:nth-child(2) .i{animation-delay:-1.1s}
+.strip li:nth-child(3) .i,.assure li:nth-child(3) .i,.step:nth-child(3) .i{animation-delay:-2.2s}
+.strip li:nth-child(4) .i,.assure li:nth-child(4) .i{animation-delay:-3.3s}
+
+.herb .i{transform-origin:50% 90%;animation:fx-sway 6s ease-in-out infinite}
+.herb:nth-child(2n) .i{animation-delay:-2s}
+.herb:nth-child(3n) .i{animation-delay:-4s}
+
+.step::before{animation:fx-drift 10s ease-in-out infinite alternate}
+.card__img img{animation:fx-breathe 8s ease-in-out infinite}
+.card:nth-child(2) .card__img img{animation-delay:-2.7s}
+.card:nth-child(3) .card__img img{animation-delay:-5.3s}
+.media img{animation:kb 26s ease-in-out infinite alternate}
+.float-note{animation:fx-float 6s ease-in-out infinite}
+.fab .i{animation:fx-ring 5.5s ease-in-out infinite}
+
+.stars .i{animation:fx-twinkle 4.5s ease-in-out infinite}
+.stars .i:nth-child(2){animation-delay:.18s}
+.stars .i:nth-child(3){animation-delay:.36s}
+.stars .i:nth-child(4){animation-delay:.54s}
+.stars .i:nth-child(5){animation-delay:.72s}
+
+/* flowing heading underline */
+.h2::after{width:64px;background:linear-gradient(90deg,var(--crimson),var(--rose),var(--crimson)) 0 0/200% 100% repeat-x;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent);animation:fx-slide 3.4s linear infinite}
+.center .h2::after{background:linear-gradient(90deg,var(--crimson),var(--rose),var(--crimson)) 0 0/200% 100% repeat-x;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
+
+/* ---------- reduced motion: everything above stands still ---------- */
+@media (prefers-reduced-motion:reduce){
+  .announce__track,.hero h1[data-in],.hero__tag span+span::before,
+  .hero .btn-primary::after,.card .btn-primary::after,
+  .strip .i,.assure .i,.step .i,.herb .i,.step::before,.card__img img,.media img,
+  .float-note,.fab .i,.stars .i,.h2::after,.ripple{animation:none!important}
+  .hero__embers,.hero__spot,.spark{display:none!important}
+  .hero__bg,.hero__glow{translate:none!important}
+  .progress{transition:none}
+}
