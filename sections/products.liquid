@@ -1,0 +1,90 @@
+<section class="sec range" id="products"><div class="wrap"><div class="center rv">{% if section.settings.eyebrow != blank %}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{% endif %}<h2 class="h2">{{ section.settings.heading }}</h2>{% if section.settings.lead != blank %}<p class="lead">{{ section.settings.lead }}</p>{% endif %}</div><div class="cards">
+{% for b in section.blocks %}{% assign p = all_products[b.settings.product] %}
+<article class="card rv" {{ b.shopify_attributes }}>
+<div class="card__img">{% if b.settings.tag != blank %}<span class="tagpill">{{ b.settings.tag }}</span>{% endif %}
+{% if p.featured_image %}<a href="{{ p.url }}">{{ p.featured_image | image_url: width: 800 | image_tag: loading: 'lazy' }}</a>{% else %}<img src="{{ b.settings.fallback | append: '.svg' | asset_url }}" alt="" width="800" height="800">{% endif %}</div>
+<div class="card__b"><h3>{% if p %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ b.settings.name }}{% endif %}</h3><p>{{ b.settings.text }}</p>
+{% if p %}{% assign v = p.selected_or_first_available_variant %}<div class="card__pr"><span class="price">{{ v.price | money }}</span>{% if v.compare_at_price > v.price %}<span class="mrp">{{ v.compare_at_price | money }}</span>{% endif %}</div>
+<div class="card__act">{% form 'product', p %}<input type="hidden" name="id" value="{{ v.id }}"><button class="btn btn-primary" {% unless v.available %}disabled{% endunless %}>{% if v.available %}Add to cart{% else %}Sold out{% endif %}</button>{% endform %}</div>
+{% else %}<p class="fine">Choose a product in the theme editor.</p>{% endif %}
+</div></article>{% endfor %}
+</div></div></section>
+{% schema %}
+{
+ "name": "Products",
+ "settings": [
+  {
+   "type": "text",
+   "id": "eyebrow",
+   "label": "Small label",
+   "default": "Choose your formula"
+  },
+  {
+   "type": "text",
+   "id": "heading",
+   "label": "Heading",
+   "default": "The Rhino Nights\u00ae range"
+  },
+  {
+   "type": "textarea",
+   "id": "lead",
+   "label": "Intro",
+   "default": "One formula, three ways to use it."
+  }
+ ],
+ "blocks": [
+  {
+   "type": "item",
+   "name": "Item",
+   "settings": [
+    {
+     "type": "product",
+     "id": "product",
+     "label": "Product"
+    },
+    {
+     "type": "text",
+     "id": "tag",
+     "label": "Badge"
+    },
+    {
+     "type": "text",
+     "id": "name",
+     "label": "Name before product is chosen",
+     "default": "Product"
+    },
+    {
+     "type": "text",
+     "id": "text",
+     "label": "Short description"
+    },
+    {
+     "type": "select",
+     "id": "fallback",
+     "label": "Placeholder image",
+     "default": "product-powder",
+     "options": [
+      {
+       "value": "product-powder",
+       "label": "powder"
+      },
+      {
+       "value": "product-capsules",
+       "label": "capsules"
+      },
+      {
+       "value": "product-oil",
+       "label": "oil"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "name": "Products"
+  }
+ ]
+}
+{% endschema %}

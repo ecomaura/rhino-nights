@@ -1,0 +1,130 @@
+<section class="strip" id="benefits"><div class="wrap" style="padding-inline:0"><ul>{% for b in section.blocks %}<li class="rv" {{ b.shopify_attributes }}><svg class="i" aria-hidden="true"><use href="#{{ b.settings.icon }}"/></svg>{{ b.settings.title }}</li>{% endfor %}</ul></div></section>
+{% schema %}
+{
+ "name": "Benefits",
+ "settings": [],
+ "blocks": [
+  {
+   "type": "item",
+   "name": "Item",
+   "settings": [
+    {
+     "type": "select",
+     "id": "icon",
+     "label": "Icon",
+     "default": "i-leaf",
+     "options": [
+      {
+       "value": "i-whatsapp",
+       "label": "whatsapp"
+      },
+      {
+       "value": "i-cart",
+       "label": "cart"
+      },
+      {
+       "value": "i-phone",
+       "label": "phone"
+      },
+      {
+       "value": "i-menu",
+       "label": "menu"
+      },
+      {
+       "value": "i-close",
+       "label": "close"
+      },
+      {
+       "value": "i-arrow",
+       "label": "arrow"
+      },
+      {
+       "value": "i-plus",
+       "label": "plus"
+      },
+      {
+       "value": "i-minus",
+       "label": "minus"
+      },
+      {
+       "value": "i-check",
+       "label": "check"
+      },
+      {
+       "value": "i-star",
+       "label": "star"
+      },
+      {
+       "value": "i-leaf",
+       "label": "leaf"
+      },
+      {
+       "value": "i-flask",
+       "label": "flask"
+      },
+      {
+       "value": "i-shield",
+       "label": "shield"
+      },
+      {
+       "value": "i-bolt",
+       "label": "bolt"
+      },
+      {
+       "value": "i-mars",
+       "label": "mars"
+      },
+      {
+       "value": "i-timer",
+       "label": "timer"
+      },
+      {
+       "value": "i-lotus",
+       "label": "lotus"
+      },
+      {
+       "value": "i-truck",
+       "label": "truck"
+      },
+      {
+       "value": "i-lock",
+       "label": "lock"
+      },
+      {
+       "value": "i-box",
+       "label": "box"
+      },
+      {
+       "value": "i-headset",
+       "label": "headset"
+      },
+      {
+       "value": "i-chevron",
+       "label": "chevron"
+      },
+      {
+       "value": "i-drop",
+       "label": "drop"
+      },
+      {
+       "value": "i-sparkle",
+       "label": "sparkle"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "title",
+     "label": "Text",
+     "default": "Benefit"
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "name": "Benefits"
+  }
+ ]
+}
+{% endschema %}

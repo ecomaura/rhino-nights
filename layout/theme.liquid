@@ -1,0 +1,9 @@
+<!doctype html><html lang="{{ request.locale.iso_code }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ page_title }}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>{% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}<link rel="canonical" href="{{ canonical_url }}">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+{{ 'style.css' | asset_url | stylesheet_tag }}{% if settings.effects %}{{ 'fx.css' | asset_url | stylesheet_tag }}{% endif %}{{ content_for_header }}</head>
+<body>{% render 'sprite' %}<a class="skip" href="#main">Skip to content</a>{% if settings.effects %}<div class="progress" id="progress"></div>{% endif %}
+{% section 'header' %}<main id="main">{{ content_for_layout }}</main>{% section 'footer' %}
+{% if settings.whatsapp != blank %}<a class="fab" data-wa="I'd like to know more." href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i i-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>{% endif %}
+<div class="scrim" id="scrim"></div><aside class="drawer" id="drawer" aria-label="Cart" aria-hidden="true"><div class="drawer__h"><h2>Your cart</h2><button class="icon-btn" data-close-cart aria-label="Close"><svg class="i " aria-hidden="true"><use href="#i-close"/></svg></button></div>{% section 'cart-drawer' %}</aside><div class="toast" id="toast" role="status"></div>
+<script>window.RN_WA={{ settings.whatsapp | json }};</script><script src="{{ 'main.js' | asset_url }}" defer></script>{% if settings.effects %}<script src="{{ 'fx.js' | asset_url }}" defer></script>{% endif %}</body></html>

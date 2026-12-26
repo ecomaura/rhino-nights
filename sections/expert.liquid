@@ -1,0 +1,31 @@
+<section class="sec" id="expert"><div class="wrap"><div class="expert__box rv"><div><div class="">{% if section.settings.eyebrow != blank %}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{% endif %}<h2 class="h2">{{ section.settings.heading }}</h2>{% if section.settings.lead != blank %}<p class="lead">{{ section.settings.lead }}</p>{% endif %}</div><div class="ways">{% if settings.phone != blank %}<a class="btn btn-primary" href="tel:{{ settings.phone | remove: ' ' }}"><svg class="i " aria-hidden="true"><use href="#i-phone"/></svg>Call {{ settings.phone }}</a>{% endif %}{% if settings.whatsapp != blank %}<a class="btn btn-wa" data-wa="I have a question before ordering." href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener"><svg class="i i-fill" aria-hidden="true"><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>{% endif %}</div></div>{% form 'contact', class: 'form' %}<h3>Request a call back</h3>{% if form.posted_successfully? %}<p>Thanks, we will call you.</p>{% endif %}{{ form.errors | default_errors }}<div class="fld"><label for="cbName">Your name</label><input id="cbName" name="contact[name]" required></div><div class="fld"><label for="cbMail">Email</label><input id="cbMail" type="email" name="contact[email]" required></div><div class="fld"><label for="cbPhone">Mobile number</label><input id="cbPhone" type="tel" name="contact[phone]" pattern="[0-9+ ]{10,15}" required></div><button class="btn btn-primary btn-block">Send request</button>{% endform %}</div></div></section>
+{% schema %}
+{
+ "name": "Expert",
+ "settings": [
+  {
+   "type": "text",
+   "id": "eyebrow",
+   "label": "Small label",
+   "default": "Call assistant"
+  },
+  {
+   "type": "text",
+   "id": "heading",
+   "label": "Heading",
+   "default": "Prefer to talk? Speak to an expert."
+  },
+  {
+   "type": "textarea",
+   "id": "lead",
+   "label": "Intro",
+   "default": "Ask anything in private."
+  }
+ ],
+ "presets": [
+  {
+   "name": "Expert"
+  }
+ ]
+}
+{% endschema %}

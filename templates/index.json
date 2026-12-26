@@ -1,0 +1,293 @@
+{
+ "sections": {
+  "hero": {
+   "type": "hero",
+   "settings": {}
+  },
+  "benefits": {
+   "type": "benefits",
+   "settings": {},
+   "blocks": {
+    "b0": {
+     "type": "item",
+     "settings": {
+      "icon": "i-bolt",
+      "title": "Supports stamina"
+     }
+    },
+    "b1": {
+     "type": "item",
+     "settings": {
+      "icon": "i-mars",
+      "title": "Men's vitality"
+     }
+    },
+    "b2": {
+     "type": "item",
+     "settings": {
+      "icon": "i-timer",
+      "title": "Staying power"
+     }
+    },
+    "b3": {
+     "type": "item",
+     "settings": {
+      "icon": "i-lotus",
+      "title": "Overall wellbeing"
+     }
+    }
+   },
+   "block_order": [
+    "b0",
+    "b1",
+    "b2",
+    "b3"
+   ]
+  },
+  "products": {
+   "type": "products",
+   "settings": {},
+   "blocks": {
+    "b0": {
+     "type": "item",
+     "settings": {
+      "name": "Performance Powder",
+      "tag": "Best seller",
+      "fallback": "product-powder"
+     }
+    },
+    "b1": {
+     "type": "item",
+     "settings": {
+      "name": "Performance Capsules",
+      "tag": "Most convenient",
+      "fallback": "product-capsules"
+     }
+    },
+    "b2": {
+     "type": "item",
+     "settings": {
+      "name": "Performance Oil",
+      "tag": "External use",
+      "fallback": "product-oil"
+     }
+    }
+   },
+   "block_order": [
+    "b0",
+    "b1",
+    "b2"
+   ]
+  },
+  "why-us": {
+   "type": "why-us",
+   "settings": {},
+   "blocks": {
+    "b0": {
+     "type": "item",
+     "settings": {
+      "icon": "i-bolt",
+      "title": "Performance",
+      "text": "Herbs traditionally used to support energy and endurance."
+     }
+    },
+    "b1": {
+     "type": "item",
+     "settings": {
+      "icon": "i-leaf",
+      "title": "Herbal",
+      "text": "Traditional herbs in a modern formula."
+     }
+    },
+    "b2": {
+     "type": "item",
+     "settings": {
+      "icon": "i-lock",
+      "title": "Private",
+      "text": "Discreet packaging and private support."
+     }
+    }
+   },
+   "block_order": [
+    "b0",
+    "b1",
+    "b2"
+   ]
+  },
+  "ingredients": {
+   "type": "ingredients",
+   "settings": {},
+   "blocks": {
+    "b0": {
+     "type": "item",
+     "settings": {
+      "icon": "i-leaf",
+      "title": "Ashwagandha"
+     }
+    },
+    "b1": {
+     "type": "item",
+     "settings": {
+      "icon": "i-leaf",
+      "title": "Shilajit"
+     }
+    },
+    "b2": {
+     "type": "item",
+     "settings": {
+      "icon": "i-leaf",
+      "title": "Safed Musli"
+     }
+    },
+    "b3": {
+     "type": "item",
+     "settings": {
+      "icon": "i-leaf",
+      "title": "Gokshura"
+     }
+    },
+    "b4": {
+     "type": "item",
+     "settings": {
+      "icon": "i-leaf",
+      "title": "Kaunch Beej"
+     }
+    }
+   },
+   "block_order": [
+    "b0",
+    "b1",
+    "b2",
+    "b3",
+    "b4"
+   ]
+  },
+  "steps": {
+   "type": "steps",
+   "settings": {},
+   "blocks": {
+    "b0": {
+     "type": "item",
+     "settings": {
+      "icon": "i-box",
+      "title": "Choose your form",
+      "text": "Powder, capsules or oil."
+     }
+    },
+    "b1": {
+     "type": "item",
+     "settings": {
+      "icon": "i-check",
+      "title": "Use as directed",
+      "text": "Follow the directions on the pack."
+     }
+    },
+    "b2": {
+     "type": "item",
+     "settings": {
+      "icon": "i-lotus",
+      "title": "Stay consistent",
+      "text": "Pair with good sleep and movement."
+     }
+    }
+   },
+   "block_order": [
+    "b0",
+    "b1",
+    "b2"
+   ]
+  },
+  "reviews": {
+   "type": "reviews",
+   "settings": {}
+  },
+  "assurance": {
+   "type": "assurance",
+   "settings": {},
+   "blocks": {
+    "b0": {
+     "type": "item",
+     "settings": {
+      "icon": "i-lock",
+      "title": "Discreet packaging"
+     }
+    },
+    "b1": {
+     "type": "item",
+     "settings": {
+      "icon": "i-truck",
+      "title": "Delivery across India"
+     }
+    },
+    "b2": {
+     "type": "item",
+     "settings": {
+      "icon": "i-shield",
+      "title": "Quality checked"
+     }
+    },
+    "b3": {
+     "type": "item",
+     "settings": {
+      "icon": "i-headset",
+      "title": "Private support"
+     }
+    }
+   },
+   "block_order": [
+    "b0",
+    "b1",
+    "b2",
+    "b3"
+   ]
+  },
+  "expert": {
+   "type": "expert",
+   "settings": {}
+  },
+  "faq": {
+   "type": "faq",
+   "settings": {},
+   "blocks": {
+    "b0": {
+     "type": "item",
+     "settings": {
+      "title": "Which form should I choose?",
+      "text": "<p>Powder suits a daily routine, capsules are convenient, and the oil is applied externally.</p>"
+     }
+    },
+    "b1": {
+     "type": "item",
+     "settings": {
+      "title": "Is it safe to use?",
+      "text": "<p>Follow the label. If you have a medical condition or take medication, ask your doctor first.</p>"
+     }
+    },
+    "b2": {
+     "type": "item",
+     "settings": {
+      "title": "Will my order be discreet?",
+      "text": "<p>Yes. Orders ship in plain packaging.</p>"
+     }
+    }
+   },
+   "block_order": [
+    "b0",
+    "b1",
+    "b2"
+   ]
+  }
+ },
+ "order": [
+  "hero",
+  "benefits",
+  "products",
+  "why-us",
+  "ingredients",
+  "steps",
+  "reviews",
+  "assurance",
+  "expert",
+  "faq"
+ ]
+}

@@ -1,0 +1,20 @@
+<div class="announce"><p><span>{{ section.settings.announce }}</span></p></div><header class="hdr" id="hdr"><div class="wrap"><a class="logo" href="{{ routes.root_url }}">{% if settings.logo %}{{ settings.logo | image_url: width: 300 | image_tag: alt: shop.name }}{% else %}<img src="{{ 'logo.svg' | asset_url }}" alt="{{ shop.name }}" width="120" height="40">{% endif %}</a><nav class="nav"><a href="{{ routes.root_url }}">Home</a>{% for l in linklists[section.settings.menu].links %}<a href="{{ l.url }}">{{ l.title }}</a>{% endfor %}</nav><div class="hdr__r"><a class="icon-btn cartbtn" data-open-cart href="#drawer" onclick="event.preventDefault()" aria-label="Open cart"><svg class="i " aria-hidden="true"><use href="#i-cart"/></svg><span class="badge {% if cart.item_count > 0 %}on{% endif %}" data-count>{{ cart.item_count }}</span></a><button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg class="i " aria-hidden="true"><use href="#i-menu"/></svg></button></div></div></header><div class="mnav" id="mnav" aria-hidden="true"><a href="{{ routes.root_url }}">Home</a>{% for l in linklists[section.settings.menu].links %}<a class="l" href="{{ l.url }}">{{ l.title }}</a>{% endfor %}</div><button class="icon-btn mclose" id="mclose" aria-label="Close menu"><svg class="i " aria-hidden="true"><use href="#i-close"/></svg></button>
+{% schema %}
+{
+ "name": "Header",
+ "settings": [
+  {
+   "type": "link_list",
+   "id": "menu",
+   "label": "Menu",
+   "default": "main-menu"
+  },
+  {
+   "type": "text",
+   "id": "announce",
+   "label": "Announcement",
+   "default": "Discreet packaging \u00b7 Cash on delivery available"
+  }
+ ]
+}
+{% endschema %}

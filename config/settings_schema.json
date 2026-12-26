@@ -1,0 +1,38 @@
+[
+ {
+  "name": "theme_info",
+  "theme_name": "Rhino Nights",
+  "theme_version": "1.0.0",
+  "theme_author": "Ecomaura",
+  "theme_documentation_url": "https://github.com/ecomaura/rhino-nights",
+  "theme_support_url": "https://github.com/ecomaura/rhino-nights/issues"
+ },
+ {
+  "name": "Brand and contact",
+  "settings": [
+   {
+    "type": "image_picker",
+    "id": "logo",
+    "label": "Logo"
+   },
+   {
+    "type": "text",
+    "id": "phone",
+    "label": "Phone number",
+    "default": "+91 98765 43210"
+   },
+   {
+    "type": "text",
+    "id": "whatsapp",
+    "label": "WhatsApp number (digits with country code)",
+    "default": "919876543210"
+   },
+   {
+    "type": "checkbox",
+    "id": "effects",
+    "label": "Animations",
+    "default": true
+   }
+  ]
+ }
+]

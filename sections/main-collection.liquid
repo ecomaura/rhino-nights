@@ -1,0 +1,2 @@
+<div class="page wrap"><h1>{{ collection.title }}</h1>{% paginate collection.products by 24 %}<div class="grid-s">{% for p in collection.products %}<a href="{{ p.url }}">{% if p.featured_image %}{{ p.featured_image | image_url: width: 600 | image_tag }}{% endif %}<h3>{{ p.title }}</h3><p>{{ p.price | money }}</p></a>{% endfor %}</div>{{ paginate | default_pagination }}{% endpaginate %}</div>
+{% schema %}{"name":"collection","settings":[]}{% endschema %}

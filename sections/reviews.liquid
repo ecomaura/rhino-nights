@@ -1,0 +1,37 @@
+{% assign n = 0 %}{% for b in section.blocks %}{% if b.settings.text != blank %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}{% if n > 0 %}<section class="sec rev" id="reviews"><div class="wrap center rv"><h2 class="h2">{{ section.settings.heading }}</h2></div><div class="rev__track" tabindex="0">{% for b in section.blocks %}{% if b.settings.text != blank %}<article class="quote" {{ b.shopify_attributes }}><p>{{ b.settings.text }}</p><footer>{{ b.settings.name }}</footer></article>{% endif %}{% endfor %}</div></section>{% endif %}
+{% schema %}
+{
+ "name": "Reviews",
+ "settings": [
+  {
+   "type": "text",
+   "id": "heading",
+   "label": "Heading",
+   "default": "Words from our customers"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "item",
+   "name": "Item",
+   "settings": [
+    {
+     "type": "textarea",
+     "id": "text",
+     "label": "Genuine review"
+    },
+    {
+     "type": "text",
+     "id": "name",
+     "label": "Customer name"
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "name": "Reviews"
+  }
+ ]
+}
+{% endschema %}
